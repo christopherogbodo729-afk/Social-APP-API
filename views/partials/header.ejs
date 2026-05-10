@@ -1,0 +1,41 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+  <title><%= title || "Social App" %></title>
+</head>
+<body>
+
+<nav>
+  <a href="/">Home</a>
+  <a href="/posts">Explore</a>
+  <a href="/posts/feed">Feed</a>
+  <a href="/posts/mine">My Posts</a>
+  <a href="/posts/new">New Post</a>
+  <a href="/auth/login">Login</a>
+  <a href="/auth/signup">Signup</a>
+</nav>
+
+<hr> -->
+
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title><%= typeof title !== 'undefined' ? title : "Social App" %></title>
+</head>
+<body>
+<nav>
+  <a href="/">Home</a>
+  <a href="/posts">Explore</a>
+  <% if (typeof locals !== 'undefined' && locals.user) { %>
+    <a href="/posts/feed">Feed</a>
+    <a href="/posts/mine">My Posts</a>
+    <a href="/posts/new">New Post</a>
+    <a href="/profile/<%= locals.user.username %>">@<%= locals.user.username %></a>
+    <a href="/auth/logout">Logout</a>
+  <% } else { %>
+    <a href="/auth/login">Login</a>
+    <a href="/auth/signup">Signup</a>
+  <% } %>
+</nav>
+<hr>

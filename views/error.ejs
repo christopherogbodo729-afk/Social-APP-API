@@ -1,0 +1,17 @@
+<!-- <%- include('partials/header') %>
+
+<h1><%= title %></h1>
+<h3>Status: <%= statusCode %></h3>
+<p><%= message %></p>
+
+<a href="/">Go Home</a>
+
+<%- include('partials/footer') %> -->
+
+
+<%- include('partials/header') %>
+<h1><%= typeof title !== 'undefined' ? title : 'Error' %></h1>
+<h3>Status: <%= typeof statusCode !== 'undefined' ? statusCode : 500 %></h3>
+<p><%= typeof message !== 'undefined' ? message : 'Something went wrong.' %></p>
+<a href="/">Go Home</a>
+<%- include('partials/footer') %>

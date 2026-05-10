@@ -1,0 +1,47 @@
+<!-- <%- include('../partials/header') %>
+
+<h1>My Feed</h1>
+
+<% posts.forEach(post => { %>
+  <div>
+    <h3>
+      <a href="/posts/<%= post._id %>"><%= post.title %></a>
+    </h3>
+    <p><%= post.content.substring(0, 100) %></p>
+  </div>
+<% }) %>
+
+<%- include('../partials/footer') %> -->
+
+
+
+
+
+<%- include('../partials/header') %>
+<h1>My Feed</h1>
+
+<% if (typeof posts === 'undefined' || posts.length === 0) { %>
+  <p>Your feed is empty. <a href="/posts">Explore posts</a> and follow some authors!</p>
+<% } else { %>
+  <% posts.forEach(function(post) { %>
+    <div>
+      <h3><a href="/posts/<%= post._id %>"><%= post.title %></a></h3>
+      <p><%= post.content.substring(0, 100) %>...</p>
+      <small>By <a href="/profile/<%= post.author.username %>"><%= post.author.username %></a></small>
+      <small> | ♥ <%= post.like_count || 0 %></small>
+    </div>
+    <hr>
+  <% }) %>
+
+  <% if (typeof pagination !== 'undefined' && pagination.total_pages > 1) { %>
+    <% if (pagination.has_prev) { %>
+      <a href="?page=<%= pagination.page - 1 %>">← Prev</a>
+    <% } %>
+    Page <%= pagination.page %> of <%= pagination.total_pages %>
+    <% if (pagination.has_next) { %>
+      <a href="?page=<%= pagination.page + 1 %>">Next →</a>
+    <% } %>
+  <% } %>
+<% } %>
+
+<%- include('../partials/footer') %>

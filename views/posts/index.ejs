@@ -1,0 +1,74 @@
+<!-- <%- include('../partials/header') %>
+
+<h1><%= title %></h1>
+
+<% if (posts.length === 0) { %>
+  <p>No posts found</p>
+<% } %>
+
+<% posts.forEach(post => { %>
+  <div>
+    <h3>
+      <a href="/posts/<%= post._id %>"><%= post.title %></a>
+    </h3>
+    <p><%= post.content.substring(0, 100) %>...</p>
+    <small>By <%= post.author?.username %></small>
+  </div>
+  <hr>
+<% }) %>
+
+<%- include('../partials/footer') %> -->
+
+
+<%- include('../partials/header') %>
+<h1><%= typeof title !== 'undefined' ? title : 'Posts' %></h1>
+
+<form method="GET" action="/posts">
+  <input type="text" name="search" placeholder="Search..."
+    value="<%= typeof query !== 'undefined' && query.search ? query.search : '' %>" />
+  <select name="sort" onchange="this.form.submit()">
+    <option value="">Newest</option>
+    <option value="like_count"
+      <%= typeof query !== 'undefined' && query.sort === 'like_count' ? 'selected' : '' %>>
+      Most Liked
+    </option>
+    <option value="comment_count"
+      <%= typeof query !== 'undefined' && query.sort === 'comment_count' ? 'selected' : '' %>>
+      Most Commented
+    </option>
+    <option value="oldest"
+      <%= typeof query !== 'undefined' && query.sort === 'oldest' ? 'selected' : '' %>>
+      Oldest
+    </option>
+  </select>
+  <button type="submit">Search</button>
+</form>
+<br>
+
+<% if (typeof posts === 'undefined' || posts.length === 0) { %>
+  <p>No posts found</p>
+<% } else { %>
+  <% posts.forEach(function(post) { %>
+    <div>
+      <h3><a href="/posts/<%= post._id %>"><%= post.title %></a></h3>
+      <p><%= post.content.substring(0, 100) %>...</p>
+      <small>By <%= post.author ? post.author.username : 'Unknown' %></small>
+      <small> | ♥ <%= post.like_count || 0 %></small>
+    </div>
+    <hr>
+  <% }) %>
+
+  <% if (typeof pagination !== 'undefined' && pagination.total_pages > 1) { %>
+    <div>
+      <% if (pagination.has_prev) { %>
+        <a href="?page=<%= pagination.page - 1 %>">← Prev</a>
+      <% } %>
+      Page <%= pagination.page %> of <%= pagination.total_pages %>
+      <% if (pagination.has_next) { %>
+        <a href="?page=<%= pagination.page + 1 %>">Next →</a>
+      <% } %>
+    </div>
+  <% } %>
+<% } %>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,63 @@
+<!-- <%- include('../partials/header') %>
+
+<h1>My Posts</h1>
+
+<% posts.forEach(post => { %>
+  <div>
+    <h3>
+      <a href="/posts/<%= post._id %>"><%= post.title %></a>
+    </h3>
+    <p>Status: <%= post.state %></p>
+  </div>
+<% }) %>
+
+<%- include('../partials/footer') %> -->
+
+
+<%- include('../partials/header') %>
+<h1>My Posts</h1>
+<a href="/posts/new">+ New Post</a>
+<br><br>
+
+<form method="GET" action="/posts/mine">
+  <label>Filter:
+    <select name="state" onchange="this.form.submit()">
+      <option value="">All</option>
+      <option value="draft"
+        <%= typeof query !== 'undefined' && query.state === 'draft' ? 'selected' : '' %>>
+        Drafts
+      </option>
+      <option value="published"
+        <%= typeof query !== 'undefined' && query.state === 'published' ? 'selected' : '' %>>
+        Published
+      </option>
+    </select>
+  </label>
+</form>
+<br>
+
+<% if (typeof posts === 'undefined' || posts.length === 0) { %>
+  <p>No posts yet. <a href="/posts/new">Write your first post!</a></p>
+<% } else { %>
+  <% posts.forEach(function(post) { %>
+    <div>
+      <h3><a href="/posts/<%= post._id %>"><%= post.title %></a></h3>
+      <p>State: <strong><%= post.state %></strong></p>
+      <p>♥ <%= post.like_count || 0 %> likes</p>
+      <a href="/posts/<%= post._id %>/edit">Edit</a>
+    </div>
+    <hr>
+  <% }) %>
+
+  <% if (typeof pagination !== 'undefined' && pagination.total_pages > 1) { %>
+    <% if (pagination.has_prev) { %>
+      <a href="?page=<%= pagination.page - 1 %>">← Prev</a>
+    <% } %>
+    Page <%= pagination.page %> of <%= pagination.total_pages %>
+    <% if (pagination.has_next) { %>
+      <a href="?page=<%= pagination.page + 1 %>">Next →</a>
+    <% } %>
+  <% } %>
+<% } %>
+
+<%- include('../partials/footer') %>

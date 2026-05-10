@@ -1,0 +1,54 @@
+<!-- <%- include('../partials/header') %>
+
+<h2>Edit Post</h2>
+
+<form action="/posts/<%= post._id %>/update" method="POST">
+  <input type="text" name="title" value="<%= post.title %>" />
+  <br><br>
+
+  <textarea name="content"><%= post.content %></textarea>
+  <br><br>
+
+  <button type="submit">Update</button>
+</form>
+
+<%- include('../partials/footer') %> -->
+
+
+
+<%- include('../partials/header') %>
+<h2>Edit Post</h2>
+<% if (typeof error !== 'undefined' && error) { %>
+  <p style="color:red;"><%= error %></p>
+<% } %>
+
+<% if (typeof post !== 'undefined') { %>
+  <p>Current state: <strong><%= post.state %></strong></p>
+
+  <form action="/posts/<%= post._id %>/update" method="POST">
+    <input type="text" name="title" value="<%= post.title %>" required />
+    <br><br>
+    <textarea name="content" rows="8"><%= post.content %></textarea>
+    <br><br>
+    <input type="text" name="tags"
+      value="<%= post.tags && post.tags.length > 0 ? post.tags.join(', ') : '' %>"
+      placeholder="Tags (comma separated)" />
+    <br><br>
+    <label>State:
+      <select name="state">
+        <option value="draft"     <%= post.state === 'draft'     ? 'selected' : '' %>>Draft</option>
+        <option value="published" <%= post.state === 'published' ? 'selected' : '' %>>Published</option>
+      </select>
+    </label>
+    <br><br>
+    <button type="submit">Update Post</button>
+  </form>
+
+  <br>
+  <form action="/posts/<%= post._id %>/delete" method="POST"
+        onsubmit="return confirm('Delete this post permanently?')">
+    <button type="submit">Delete Post</button>
+  </form>
+<% } %>
+
+<%- include('../partials/footer') %>

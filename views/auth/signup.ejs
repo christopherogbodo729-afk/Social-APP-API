@@ -1,0 +1,55 @@
+<!-- <%- include('../partials/header') %>
+
+<h2>Signup</h2>
+
+<% if (error) { %>
+  <p style="color:red;"><%= error %></p>
+<% } %>
+
+<form action="/auth/signup" method="POST">
+  <input type="text" name="first_name" placeholder="First Name" required />
+  <br><br>
+
+  <input type="text" name="last_name" placeholder="Last Name" required />
+  <br><br>
+
+  <input type="text" name="username" placeholder="Username" required />
+  <br><br>
+
+  <input type="email" name="email" placeholder="Email" required />
+  <br><br>
+
+  <input type="password" name="password" placeholder="Password" required />
+  <br><br>
+
+  <button type="submit">Signup</button>
+</form>
+
+<%- include('../partials/footer') %> -->
+
+
+
+
+<%- include('../partials/header') %>
+<h2>Signup</h2>
+<% if (typeof error !== 'undefined' && error) { %>
+  <p style="color:red;"><%= error %></p>
+<% } %>
+<form action="/auth/signup" method="POST">
+  <input type="text" name="first_name" placeholder="First Name" required />
+  <br><br>
+  <input type="text" name="last_name" placeholder="Last Name" required />
+  <br><br>
+  <input type="text" name="username" placeholder="Username" required minlength="3" maxlength="30" />
+  <br><br>
+  <input type="email" name="email" placeholder="Email" required />
+  <br><br>
+  <input type="password" name="password" placeholder="Password (min 6 chars)" required minlength="6" />
+  <br><br>
+  <input type="text" name="bio" placeholder="Bio (optional)" />
+  <br><br>
+  <button type="submit">Signup</button>
+</form>
+<br>
+<a href="/auth/login">Already have an account? Login</a>
+<%- include('../partials/footer') %>

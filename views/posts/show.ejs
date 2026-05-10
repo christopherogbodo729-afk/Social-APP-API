@@ -1,0 +1,49 @@
+<!-- <%- include('../partials/header') %>
+
+<h1><%= post.title %></h1>
+
+<p><%= post.content %></p>
+
+<p>Author: <%= post.author.username %></p>
+
+<form action="/posts/<%= post._id %>/like" method="POST">
+  <button type="submit">
+    <%= likedByUser ? "Unlike" : "Like" %> (<%= post.like_count %>)
+  </button>
+</form>
+
+<a href="/posts/<%= post._id %>/edit">Edit</a>
+
+<%- include('../partials/footer') %> -->
+
+
+<%- include('../partials/header') %>
+<h1><%= post.title %></h1>
+<p><%= post.content %></p>
+<p>Author: <a href="/profile/<%= post.author.username %>"><%= post.author.username %></a></p>
+<p>Likes: <%= post.like_count || 0 %></p>
+<p>Tags: <%= post.tags && post.tags.length > 0 ? post.tags.join(', ') : 'None' %></p>
+<p>Posted: <%= new Date(post.createdAt).toLocaleDateString() %></p>
+
+<% if (typeof locals !== 'undefined' && locals.user) { %>
+  <form action="/posts/<%= post._id %>/like" method="POST">
+    <button type="submit">
+      <%= typeof likedByUser !== 'undefined' && likedByUser ? 'Unlike' : 'Like' %>
+      (<%= post.like_count || 0 %>)
+    </button>
+  </form>
+
+  <% if (locals.user._id.toString() === post.author._id.toString()) { %>
+    <a href="/posts/<%= post._id %>/edit">Edit Post</a> |
+    <form action="/posts/<%= post._id %>/delete" method="POST" style="display:inline"
+          onsubmit="return confirm('Are you sure?')">
+      <button type="submit">Delete Post</button>
+    </form>
+  <% } %>
+<% } else { %>
+  <a href="/auth/login">Login to like this post</a>
+<% } %>
+
+<br><br>
+<a href="/posts">← Back to posts</a>
+<%- include('../partials/footer') %>
